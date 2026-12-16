@@ -41,6 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${SITE_CONFIG.url}/electricity-rates-by-state`,
+      lastModified: new Date("2026-12-16T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${SITE_CONFIG.url}/methodology`,
       lastModified: METHODOLOGY_LAST_MODIFIED,
       changeFrequency: "monthly",
