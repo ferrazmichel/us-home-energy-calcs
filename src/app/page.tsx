@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import EvChargingCalculator from "@/components/EvChargingCalculator";
 import StateExplorer from "@/components/StateExplorer";
@@ -10,6 +11,12 @@ import {
   getMostExpensiveElectricityStates,
   getTopEvSavingsStates,
 } from "@/lib/stateRankings";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   const cheapest = getCheapestElectricityStates(1)[0];

@@ -4,55 +4,63 @@ import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+// Fixed lastModified dates: update a date only when that page/group really
+// changes. Do not stamp the whole sitemap with the build/deploy date.
+// State calculator pages reflect the EIA 2026-08 data vintage.
+const STATE_PAGES_LAST_MODIFIED = new Date("2026-08-01T00:00:00Z");
+const HUB_PAGES_LAST_MODIFIED = new Date("2026-11-23T00:00:00Z");
+const HOME_LAST_MODIFIED = new Date("2026-12-16T00:00:00Z");
+const ABOUT_LAST_MODIFIED = new Date("2026-12-16T00:00:00Z");
+const METHODOLOGY_LAST_MODIFIED = new Date("2026-11-23T00:00:00Z");
+const LEGAL_PAGES_LAST_MODIFIED = new Date("2026-11-23T00:00:00Z");
 
+export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${SITE_CONFIG.url}/`,
-      lastModified: now,
+      lastModified: HOME_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${SITE_CONFIG.url}/ev-charging-cost`,
-      lastModified: now,
+      lastModified: HUB_PAGES_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${SITE_CONFIG.url}/heat-pump-vs-gas`,
-      lastModified: now,
+      lastModified: HUB_PAGES_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${SITE_CONFIG.url}/solar-payback`,
-      lastModified: now,
+      lastModified: HUB_PAGES_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${SITE_CONFIG.url}/methodology`,
-      lastModified: now,
+      lastModified: METHODOLOGY_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${SITE_CONFIG.url}/about`,
-      lastModified: now,
+      lastModified: ABOUT_LAST_MODIFIED,
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: `${SITE_CONFIG.url}/privacy-policy`,
-      lastModified: now,
+      lastModified: LEGAL_PAGES_LAST_MODIFIED,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${SITE_CONFIG.url}/disclaimer`,
-      lastModified: now,
+      lastModified: LEGAL_PAGES_LAST_MODIFIED,
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -60,21 +68,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const stateRoutes: MetadataRoute.Sitemap = US_STATES_ENERGY.map((st) => ({
     url: `${SITE_CONFIG.url}/ev-charging-cost/${st.slug}`,
-    lastModified: now,
+    lastModified: STATE_PAGES_LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.9,
   }));
 
   const heatPumpStateRoutes: MetadataRoute.Sitemap = US_STATES_ENERGY.map((st) => ({
     url: `${SITE_CONFIG.url}/heat-pump-vs-gas/${st.slug}`,
-    lastModified: now,
+    lastModified: STATE_PAGES_LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.9,
   }));
 
   const solarStateRoutes: MetadataRoute.Sitemap = US_STATES_ENERGY.map((st) => ({
     url: `${SITE_CONFIG.url}/solar-payback/${st.slug}`,
-    lastModified: now,
+    lastModified: STATE_PAGES_LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.9,
   }));

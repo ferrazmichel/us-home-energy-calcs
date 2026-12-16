@@ -25,6 +25,20 @@ export default function AboutPage() {
 
       <div className="mt-8 space-y-6">
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 className="text-xl font-bold text-slate-900">Who Runs This</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            {SITE_CONFIG.name} is built and maintained by Michel Ferraz, a data scientist. The
+            calculators use official public benchmarks, show their assumptions openly, and are
+            updated when the underlying data or formulas change — not on a fixed publishing
+            schedule. See the{" "}
+            <Link href="/methodology" className="font-semibold text-emerald-700 underline">
+              Methodology &amp; Data Sources
+            </Link>{" "}
+            page for every equation, source, and limitation.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="text-xl font-bold text-slate-900">
             Why No-Signup &amp; Transparent Math Matter
           </h2>
