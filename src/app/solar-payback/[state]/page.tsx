@@ -17,6 +17,8 @@ import {
   formatUsd,
   SOLAR_SIZE_PRESETS,
 } from "@/lib/calculators";
+import AnchorLocalSection from "@/components/AnchorLocalSection";
+import { getAnchorContent } from "@/data/anchorStateContent";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import { getStateSolarRankingBySlug } from "@/lib/stateRankings";
 
@@ -108,6 +110,7 @@ export default async function StateSolarPaybackPage({ params }: StatePageProps) 
     abbr: st.abbr,
   }));
 
+  const anchor = getAnchorContent("solar", profile.slug);
   const faqs = [
     {
       question: `How long does it take for solar panels to pay for themselves in ${profile.name}?`,
@@ -121,6 +124,7 @@ export default async function StateSolarPaybackPage({ params }: StatePageProps) 
       question: `Is going solar worth it in ${profile.name} over 25 years?`,
       answer: `Over a 25-year panel warrantied lifespan (accounting for 0.5%/yr degradation and 2.5%/yr utility inflation), the effective locked-in solar rate is ${defaultScenario.levelizedSolarCentsPerKwh.toFixed(1)}¢/kWh compared with ${profile.electricityCentsPerKwh.toFixed(1)}¢/kWh retail grid power—producing an estimated ${formatUsd(defaultScenario.twentyFiveYearNetProfitUsd)} in cumulative net savings.`,
     },
+    ...(anchor ? anchor.faqs : []),
   ];
 
   const faqSchema = {
@@ -384,6 +388,8 @@ export default async function StateSolarPaybackPage({ params }: StatePageProps) 
           </Link>
         </div>
       </section>
+
+      {anchor ? <AnchorLocalSection content={anchor} /> : null}
 
       {/* State FAQs */}
       <section className="mt-12">

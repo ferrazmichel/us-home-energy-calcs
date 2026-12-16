@@ -18,6 +18,8 @@ import {
   DEFAULT_EV_ASSUMPTIONS,
   formatUsd,
 } from "@/lib/calculators";
+import AnchorLocalSection from "@/components/AnchorLocalSection";
+import { getAnchorContent } from "@/data/anchorStateContent";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import { getStateRankingBySlug } from "@/lib/stateRankings";
 
@@ -130,6 +132,7 @@ export default async function StateEvChargingPage({ params }: StatePageProps) {
     abbr: st.abbr,
   }));
 
+  const anchor = getAnchorContent("ev", profile.slug);
   const faqs = [
     {
       question: `How much does it cost to charge an EV at home in ${profile.name}?`,
@@ -143,6 +146,7 @@ export default async function StateEvChargingPage({ params }: StatePageProps) {
       question: `Is owning an EV cheaper than a gas car in ${profile.name}?`,
       answer: `Compared with a 28 MPG gasoline vehicle at $${profile.gasPricePerGallon.toFixed(2)}/gallon, driving 13,500 miles/year with 85% home charging yields an estimated ${defaultScenario.annualSavingsVsGas >= 0 ? `${formatUsd(defaultScenario.annualSavingsVsGas)} in annual fuel savings` : `${formatUsd(Math.abs(defaultScenario.annualSavingsVsGas))} higher annual energy cost`} in ${profile.name}. Enrolling in an overnight time-of-use utility plan can improve savings further.`,
     },
+    ...(anchor ? anchor.faqs : []),
   ];
 
   const faqSchema = {
@@ -442,6 +446,8 @@ export default async function StateEvChargingPage({ params }: StatePageProps) {
           Open {profile.abbr} Heat Pump Calculator →
         </Link>
       </section>
+
+      {anchor ? <AnchorLocalSection content={anchor} /> : null}
 
       {/* State FAQs */}
       <section className="mt-12">

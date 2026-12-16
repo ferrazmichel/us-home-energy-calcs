@@ -17,6 +17,8 @@ import {
   DEFAULT_HEAT_PUMP_ASSUMPTIONS,
   formatUsd,
 } from "@/lib/calculators";
+import AnchorLocalSection from "@/components/AnchorLocalSection";
+import { getAnchorContent } from "@/data/anchorStateContent";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import { getStateHeatPumpRankingBySlug } from "@/lib/stateRankings";
 
@@ -119,6 +121,7 @@ export default async function StateHeatPumpPage({ params }: StatePageProps) {
     abbr: st.abbr,
   }));
 
+  const anchor = getAnchorContent("heatPump", profile.slug);
   const faqs = [
     {
       question: `Is a heat pump cheaper to run than a gas furnace in ${profile.name}?`,
@@ -134,6 +137,7 @@ export default async function StateHeatPumpPage({ params }: StatePageProps) {
       question: `How much does a heat pump save over electric baseboard heat in ${profile.name}?`,
       answer: `Switching from 100%-efficient (1.0 COP) electric baseboard or resistance furnace heat to a 9.5 HSPF2 (2.78 COP) heat pump reduces heating electricity usage by roughly 64%, saving an estimated ${formatUsd(defaultScenario.annualSavingsVsResistance)}/year (${formatUsd(defaultScenario.fiveYearSavingsVsResistance)} over 5 years) at ${profile.name}'s ${profile.electricityCentsPerKwh.toFixed(1)}¢/kWh rate.`,
     },
+    ...(anchor ? anchor.faqs : []),
   ];
 
   const faqSchema = {
@@ -386,6 +390,8 @@ export default async function StateHeatPumpPage({ params }: StatePageProps) {
           Open {profile.abbr} EV Charging Calculator →
         </Link>
       </section>
+
+      {anchor ? <AnchorLocalSection content={anchor} /> : null}
 
       {/* State FAQs */}
       <section className="mt-12">
