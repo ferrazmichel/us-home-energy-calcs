@@ -330,6 +330,11 @@ export interface SolarPaybackInputs {
   installCostPerWattUsd: number;
   incentivePercent: number;
   performanceRatio?: number;
+  /** Share of production exported to grid (0-1). Default by state policy. */
+  exportShare?: number;
+  /** Export credit as fraction of retail rate (0-1). */
+  exportCreditRatio?: number;
+  stateAbbr?: string;
 }
 
 export interface SolarPaybackResults {
@@ -369,7 +374,7 @@ export const SOLAR_SIZE_PRESETS: readonly HvacPreset[] = [
 export const SOLAR_INCENTIVE_PRESETS: readonly HvacPreset[] = [
   { label: "0% (Unsubsidized)", value: 0 },
   { label: "15% State/Utility Rebate", value: 15 },
-  { label: "30% Tax Credit / Incentive", value: 30 },
+  { label: "30% State/Utility Incentive (federal credit ended 2025)", value: 30 },
 ];
 
 /**
@@ -403,7 +408,18 @@ export function calculateSolarPayback(inputs: SolarPaybackInputs): SolarPaybackR
   const incentiveAmountUsd = grossSystemCostUsd * incentivePct;
   const netSystemCostUsd = grossSystemCostUsd - incentiveAmountUsd;
 
-  const firstYearSavingsUsd = annualProductionKwh * elecDollars;
+  // Net billing: exported energy credited below retail in CA (NEM 3.0), HI,
+  // AZ, MA, NY. Defaults are planning approximations, user-adjustable.
+  const NET_BILLING: Record<string, { share: number; ratio: number }> = {
+    CA: { share: 0.5, ratio: 0.25 }, HI: { share: 0.5, ratio: 0.35 },
+    AZ: { share: 0.4, ratio: 0.45 }, MA: { share: 0.4, ratio: 0.6 },
+    NY: { share: 0.4, ratio: 0.7 },
+  };
+  const nb = NET_BILLING[inputs.stateAbbr ?? ""] ?? { share: 0.3, ratio: 1 };
+  const exportShare = clampFinite(inputs.exportShare ?? nb.share, 0, 1);
+  const exportRatio = clampFinite(inputs.exportCreditRatio ?? nb.ratio, 0, 1);
+  const blendedRate = elecDollars * ((1 - exportShare) + exportShare * exportRatio);
+  const firstYearSavingsUsd = annualProductionKwh * blendedRate;
   const monthlySavingsUsd = firstYearSavingsUsd / 12;
   const simplePaybackYears =
     firstYearSavingsUsd > 0 ? netSystemCostUsd / firstYearSavingsUsd : 0;
@@ -414,7 +430,7 @@ export function calculateSolarPayback(inputs: SolarPaybackInputs): SolarPaybackR
     const yearKwh =
       annualProductionKwh * Math.pow(1 - DEFAULT_SOLAR_ASSUMPTIONS.annualDegradationRate, year);
     const yearRate =
-      elecDollars * Math.pow(1 + DEFAULT_SOLAR_ASSUMPTIONS.annualUtilityInflationRate, year);
+      blendedRate * Math.pow(1 + DEFAULT_SOLAR_ASSUMPTIONS.annualUtilityInflationRate, year);
     twentyFiveYearProductionKwh += yearKwh;
     twentyFiveYearGrossSavingsUsd += yearKwh * yearRate;
   }

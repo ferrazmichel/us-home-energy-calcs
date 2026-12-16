@@ -56,6 +56,7 @@ export default function SolarPaybackCalculator({ profile }: SolarPaybackCalculat
         monthlyElectricBillUsd: monthlyBillUsd,
         installCostPerWattUsd,
         incentivePercent,
+        stateAbbr: profile.abbr,
         performanceRatio: DEFAULT_SOLAR_ASSUMPTIONS.performanceRatio,
       }),
     [

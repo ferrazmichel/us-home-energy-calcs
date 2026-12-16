@@ -6,12 +6,12 @@ export const dynamic = "force-static";
 
 // Fixed lastModified dates: update a date only when that page/group really
 // changes. Do not stamp the whole sitemap with the build/deploy date.
-// State calculator pages reflect the EIA 2026-08 data vintage.
-const STATE_PAGES_LAST_MODIFIED = new Date("2026-08-01T00:00:00Z");
-const HUB_PAGES_LAST_MODIFIED = new Date("2026-11-23T00:00:00Z");
+// State calculator pages reflect the EIA 2026-09 data, updated 2026-12-16.
+const STATE_PAGES_LAST_MODIFIED = new Date("2026-12-16T00:00:00Z");
+const HUB_PAGES_LAST_MODIFIED = new Date("2026-12-16T00:00:00Z");
 const HOME_LAST_MODIFIED = new Date("2026-12-16T00:00:00Z");
 const ABOUT_LAST_MODIFIED = new Date("2026-12-16T00:00:00Z");
-const METHODOLOGY_LAST_MODIFIED = new Date("2026-11-23T00:00:00Z");
+const METHODOLOGY_LAST_MODIFIED = new Date("2026-12-16T00:00:00Z");
 const LEGAL_PAGES_LAST_MODIFIED = new Date("2026-11-23T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
